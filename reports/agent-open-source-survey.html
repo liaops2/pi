@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>开源 AI 智能助手调研报告（通俗版）</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --muted: #5c5c5c;
+      --border: #e0e0e0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .doc-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 2rem 2rem;
+    }
+    .doc-header-inner { max-width: 800px; margin: 0 auto; }
+    .doc-meta { font-size: 13px; color: var(--muted); margin-bottom: 0.75rem; }
+    h1 { font-size: 1.65rem; font-weight: 650; margin-bottom: 0.75rem; }
+    .subtitle { color: var(--muted); max-width: 640px; }
+    main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 650;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--accent);
+    }
+    h3 { font-size: 1.05rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+    p { margin-bottom: 0.85rem; }
+    ul, ol { margin: 0 0 1rem 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.15rem;
+      margin: 1.25rem 0;
+      font-size: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 1rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f4f4f5; font-weight: 600; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .toc ol { margin-bottom: 0; }
+    .project {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+    .project strong { display: block; margin-bottom: 0.25rem; }
+    .project .meta { font-size: 13px; color: var(--muted); margin-bottom: 0.35rem; }
+    .footnote {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+    @media print { body { background: white; } main { padding: 0; } }
+  </style>
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="doc-header-inner">
+    <div class="doc-meta">调研报告 · 2026年6月 · 通俗版</div>
+    <h1>开源 AI 智能助手调研报告</h1>
+    <p class="subtitle">梳理当前主流开源项目能做什么、擅长什么。只做信息汇总，不给出「该选哪一套」的结论。</p>
+  </div>
+</header>
+
+<main>
+
+  <nav class="toc">
+    <strong>目录</strong>
+    <ol>
+      <li><a href="#products">主要开源产品一览</a></li>
+      <li><a href="#memory">「记住事情」有哪些做法</a></li>
+      <li><a href="#long-chat">「聊太久装不下」有哪些做法</a></li>
+      <li><a href="#deploy">怎么接微信、怎么分云端和本地</a></li>
+      <li><a href="#compare">一张表看谁强在哪</a></li>
+      <li><a href="#links">链接汇总</a></li>
+    </ol>
+  </nav>
+
+  <section id="products">
+    <h2>1. 主要开源产品一览</h2>
+    <p>下面每个项目用一句话说明「它是谁、干什么」，技术细节见官方文档。</p>
+
+    <div class="project">
+      <strong>Pi</strong>
+      <div class="meta">开源 · MIT · 主要用 TypeScript 编写</div>
+      <p>偏程序员的终端智能助手：模块化设计，从调模型、跑循环到命令行界面分成多层，适合想改底层逻辑的团队。</p>
+      <p><a href="https://github.com/earendil-works/pi">GitHub</a></p>
+    </div>
+
+    <div class="project">
+      <strong>Hermes Agent</strong>
+      <div class="meta">开源 · MIT · Python · Nous Research</div>
+      <p>功能很全的「成品」：终端聊天、接 Telegram/Discord 等、定时任务、读写本地文件和终端、对外提供类似 ChatGPT 的 HTTP 接口。</p>
+      <p><a href="https://github.com/NousResearch/hermes-agent">GitHub</a> · <a href="https://hermes-agent.nousresearch.com/docs/">文档</a></p>
+    </div>
+
+    <div class="project">
+      <strong>Letta</strong>
+      <div class="meta">开源 · Apache-2.0 · Python · 源自 MemGPT 论文</div>
+      <p>把记忆分成「手头常备」「可搜索历史」「长期仓库」，让助手自己决定什么该记住、什么该翻出来；适合要连续跑很多天的自主任务。</p>
+      <p><a href="https://github.com/letta-ai/letta">GitHub</a></p>
+    </div>
+
+    <div class="project">
+      <strong>OpenCode</strong>
+      <div class="meta">开源 · MIT · TypeScript</div>
+      <p>终端里的编程助手；可换多种大模型，有「只读分析」和「可改文件」两种模式。</p>
+      <p><a href="https://github.com/anomalyco/opencode">GitHub</a> · <a href="https://opencode.ai/">官网</a></p>
+    </div>
+
+    <div class="project">
+      <strong>LangGraph</strong>
+      <div class="meta">开源 · MIT · Python</div>
+      <p>用「流程图」编排多步任务，适合复杂审批、多阶段流水线；本身不是完整聊天产品，常和别的记忆组件拼在一起。</p>
+      <p><a href="https://github.com/langchain-ai/langgraph">GitHub</a></p>
+    </div>
+
+    <div class="project">
+      <strong>CrewAI</strong>
+      <div class="meta">开源 · MIT · Python</div>
+      <p>多个「角色」分工协作（如研究员 + 写手），自带一些记忆能力，适合演示多角色流程。</p>
+      <p><a href="https://github.com/crewAIInc/crewAI">GitHub</a></p>
+    </div>
+
+    <div class="project">
+      <strong>OpenHands</strong>
+      <div class="meta">开源 · MIT · Python</div>
+      <p>在浏览器里跑、尽量自主完成开发类任务，带沙箱执行环境。</p>
+      <p><a href="https://github.com/OpenHands/OpenHands">GitHub</a></p>
+    </div>
+
+    <div class="project">
+      <strong>Aider</strong>
+      <div class="meta">开源 · Apache-2.0 · Python</div>
+      <p>较早的终端结对编程工具，擅长通过 Git 提交改动，循环相对简单。</p>
+      <p><a href="https://github.com/Aider-AI/aider">GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="memory">
+    <h2>2. 「记住事情」有哪些做法</h2>
+    <p>长期记忆和「这次聊天太长」不是一回事。常见四种思路：</p>
+
+    <table>
+      <thead>
+        <tr><th>做法</th><th>像什么</th><th>适合问的问题</th><th>代表项目</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>写进记事本</td>
+          <td>MEMORY.md、用户档案文件</td>
+          <td>老板喜欢什么汇报格式</td>
+          <td>Hermes 自带</td>
+        </tr>
+        <tr>
+          <td>自动摘要点存库</td>
+          <td>聊完自动提取「事实句子」再搜</td>
+          <td>和上次类似的需求是什么</td>
+          <td>Mem0</td>
+        </tr>
+        <tr>
+          <td>关系图 + 时间</td>
+          <td>谁和谁、什么事从哪天到哪天成立</td>
+          <td>客户三月和六月状态有何不同</td>
+          <td>Graphiti（Zep 团队开源引擎）</td>
+        </tr>
+        <tr>
+          <td>助手自己整理抽屉</td>
+          <td>分短期抽屉和长期仓库，自己搬</td>
+          <td>长期自主运行的个人助理</td>
+          <td>Letta</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>专门做「记忆」的开源组件（不含完整聊天界面）</h3>
+    <ul>
+      <li><strong>Mem0</strong>：接入快，社区大；高级图记忆部分在商业版。</li>
+      <li><strong>Graphiti</strong>：擅长「事实随时间变化」；通常要配图数据库，运维更重。</li>
+      <li><strong>Honcho</strong>：偏用户画像深度建模，可作 Hermes 插件。</li>
+      <li><strong>Cognee</strong>：图 + 向量混合，规模小于前两者。</li>
+    </ul>
+  </section>
+
+  <section id="long-chat">
+    <h2>3. 「聊太久装不下」有哪些做法</h2>
+
+    <table>
+      <thead>
+        <tr><th>做法</th><th>怎么回事</th><th>旧内容还能找回吗</th><th>谁在用</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>留最近 + 摘要旧的</td>
+          <td>最近对话全留，更早的让模型写一段摘要</td>
+          <td>摘要以外的细节可能丢</td>
+          <td>Pi、Hermes 默认思路</td>
+        </tr>
+        <tr>
+          <td>助手自己归档</td>
+          <td>重要的留桌上，不重要的进仓库，需要再搜</td>
+          <td>能搜，取决于助手判断</td>
+          <td>Letta</td>
+        </tr>
+        <tr>
+          <td>无损压缩（LCM）</td>
+          <td>原文存数据库，对话里只放摘要；需要时用工具翻原文</td>
+          <td>设计上强调可回溯</td>
+          <td>lossless-claw、hermes-lcm、OpenLCM</td>
+        </tr>
+        <tr>
+          <td>整段写进文件</td>
+          <td>历史当文件，用搜索工具查</td>
+          <td>文件在就能查</td>
+          <td>Letta 文件能力等</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>LCM</strong> 是 2026 年社区较受关注的一条路线，核心承诺是：压缩给模型看的内容，但原文不删，助手可以像翻档案一样查回去。</p>
+  </section>
+
+  <section id="deploy">
+    <h2>4. 怎么接微信、怎么分云端和本地</h2>
+
+    <h3>4.1 从哪里和用户说话</h3>
+    <table>
+      <thead>
+        <tr><th>产品</th><th>接聊天软件</th><th>其他用法</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hermes</td>
+          <td>支持十多种（Telegram、Discord、Slack 等）</td>
+          <td>终端命令、定时任务、HTTP 接口（默认本机 8642 端口）</td>
+        </tr>
+        <tr>
+          <td>OpenClaw</td>
+          <td>有消息路由和插件机制</td>
+          <td>可搭配不同底层引擎</td>
+        </tr>
+        <tr>
+          <td>Pi</td>
+          <td>不内置</td>
+          <td>主要走终端；可二次开发</td>
+        </tr>
+        <tr>
+          <td>Letta</td>
+          <td>不主打 IM</td>
+          <td>API、专用开发界面、Letta Code 终端工具</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 云端和本地常见的三种拆法（仅描述现象）</h3>
+    <table>
+      <thead>
+        <tr><th>拆法</th><th>云上常做什么</th><th>本地/内网常做什么</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>整套在本地</td>
+          <td>可选：只做审计、汇总</td>
+          <td>模型、改文件、跑命令全在本地</td>
+        </tr>
+        <tr>
+          <td>大脑在云、手在本地</td>
+          <td>想步骤、调模型、拼上下文</td>
+          <td>真正动文件和终端</td>
+        </tr>
+        <tr>
+          <td>记忆在云、执行在本地</td>
+          <td>统一检索历史事实</td>
+          <td>敏感数据和命令不出内网</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Hermes 可通过 HTTP 接口被远程调用，并支持多「配置档」隔离不同用户或环境；具体网络与安全需自行设计，本报告不涉及实施方案。</p>
+  </section>
+
+  <section id="compare">
+    <h2>5. 一张表看谁强在哪</h2>
+    <p>强弱用「高 / 中 / 低 / —（不是主业）」表示，来自公开文档归纳，会随版本变化。</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>项目</th>
+          <th>完整助手能力</th>
+          <th>写代码/跑命令</th>
+          <th>聊太长时的处理</th>
+          <th>隔天还记得</th>
+          <th>记得「事情何时变了」</th>
+          <th>接聊天软件</th>
+          <th>对外 HTTP 接口</th>
+          <th>自己部署难度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Pi</td><td>高</td><td>高</td><td>高</td><td>低–中</td><td>低</td><td>—</td><td>中</td><td>低</td></tr>
+        <tr><td>Hermes</td><td>高</td><td>高</td><td>高</td><td>中</td><td>低–中</td><td>高</td><td>高</td><td>低–中</td></tr>
+        <tr><td>Letta</td><td>高</td><td>中</td><td>高</td><td>高</td><td>中</td><td>低</td><td>高</td><td>中</td></tr>
+        <tr><td>OpenCode</td><td>高</td><td>高</td><td>中</td><td>低–中</td><td>低</td><td>—</td><td>中</td><td>低</td></tr>
+        <tr><td>Mem0</td><td>—</td><td>—</td><td>—</td><td>高</td><td>低</td><td>—</td><td>高</td><td>低–中</td></tr>
+        <tr><td>Graphiti</td><td>—</td><td>—</td><td>—</td><td>高</td><td>高</td><td>—</td><td>中</td><td>中–高</td></tr>
+        <tr><td>LCM 系列</td><td>—</td><td>—</td><td>高</td><td>低</td><td>低</td><td>插件</td><td>—</td><td>低–中</td></tr>
+        <tr><td>LangGraph</td><td>中</td><td>看搭配</td><td>看搭配</td><td>需外接</td><td>需外接</td><td>—</td><td>中</td><td>中</td></tr>
+        <tr><td>CrewAI</td><td>中</td><td>中</td><td>中</td><td>中</td><td>低</td><td>—</td><td>中</td><td>低–中</td></tr>
+      </tbody>
+    </table>
+
+    <h3>关于网上各种「跑分」</h3>
+    <p>记忆类测试（如 LoCoMo、LongMemEval）各家都会挑对自己有利的场景宣传。更稳妥的做法是：拿自己真实业务（例如「周报助手」「内网运维」）做小范围试用，不要单凭一个分数排名。</p>
+  </section>
+
+  <section id="links">
+    <h2>6. 链接汇总</h2>
+    <table>
+      <thead><tr><th>类型</th><th>链接</th></tr></thead>
+      <tbody>
+        <tr><td>完整助手</td>
+          <td>
+            <a href="https://github.com/earendil-works/pi">Pi</a> ·
+            <a href="https://github.com/NousResearch/hermes-agent">Hermes</a> ·
+            <a href="https://github.com/letta-ai/letta">Letta</a> ·
+            <a href="https://github.com/anomalyco/opencode">OpenCode</a> ·
+            <a href="https://github.com/langchain-ai/langgraph">LangGraph</a> ·
+            <a href="https://github.com/crewAIInc/crewAI">CrewAI</a>
+          </td>
+        </tr>
+        <tr><td>聊太久不丢细节</td>
+          <td>
+            <a href="https://github.com/Martian-Engineering/lossless-claw">lossless-claw</a> ·
+            <a href="https://github.com/stephenschoettler/hermes-lcm">hermes-lcm</a> ·
+            <a href="https://github.com/akshay-eng/OpenLCM">OpenLCM</a>
+          </td>
+        </tr>
+        <tr><td>长期记忆</td>
+          <td>
+            <a href="https://github.com/mem0ai/mem0">Mem0</a> ·
+            <a href="https://github.com/getzep/graphiti">Graphiti</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="footnote">
+    <p>内容根据 2025–2026 年公开资料整理。功能与协议以各项目最新说明为准。</p>
+    <p>文件位置：reports/agent-open-source-survey.html</p>
+  </footer>
+
+</main>
+</body>
+</html>
